@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Portfolio{% endblock %}
+{% block content %}
+<form method="get" class="row">
+  <input class="input" type="text" name="q" placeholder="Search..." value="{{ q }}">
+  <button class="btn" type="submit">Search</button>
+</form>
+
+<div class="cards">
+  {% for p in projects %}
+    <a class="card" href="{{ url_for('public.project_detail', slug=p.slug) }}">
+      {% if p.cover_image %}<img src="{{ p.cover_image }}" alt="{{ p.title }} cover">{% endif %}
+      <h3>{{ p.title }}</h3>
+      <p class="muted">{{ p.short }}</p>
+      <div class="tags">
+        {% for t in p.tags %}<span class="tag">{{ t.name }}</span>{% endfor %}
+      </div>
+    </a>
+  {% else %}
+    <p class="muted">No projects yet.</p>
+  {% endfor %}
+</div>
+
+<section class="mt">
+  <h2>Contact</h2>
+  <p>Use the <a href="{{ url_for('public.contact') }}">contact form</a> to reach me.</p>
+</section>
+{% endblock %}

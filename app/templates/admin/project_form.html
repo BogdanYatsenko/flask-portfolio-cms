@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{{ action }} Project{% endblock %}
+{% block content %}
+<h1>{{ action }} Project</h1>
+<form method="post" enctype="multipart/form-data">
+  {{ form.csrf_token }}
+  <label>Title</label>{{ form.title(class_='input') }}
+  <label>Slug</label>{{ form.slug(class_='input') }}
+  <label>Short</label>{{ form.short(class_='input') }}
+  <label>External URL</label>{{ form.url(class_='input') }}
+  <label>Tags (comma separated)</label>{{ form.tags(class_='input') }}
+  <label>Body (HTML allowed)</label>{{ form.body(class_='input', rows=8) }}
+  <label>Cover image</label>{{ form.cover(class_='input') }}
+  <button class="btn" type="submit">{{ action }}</button>
+</form>
+{% endblock %}

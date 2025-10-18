@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Contact · Portfolio{% endblock %}
+{% block content %}
+<h1>Contact</h1>
+<form method="post">
+  {{ form.csrf_token }}
+  <div class="row">
+    <div><label>Name</label>{{ form.name(class_='input') }}</div>
+    <div><label>Email</label>{{ form.email(class_='input') }}</div>
+  </div>
+  <label>Message</label>{{ form.body(class_='input', rows=6) }}
+  <button class="btn" type="submit">Send</button>
+</form>
+{% endblock %}

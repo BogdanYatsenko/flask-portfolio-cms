@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="row">
+  <h1>Projects</h1>
+  <div class="spacer"></div>
+  <a class="btn" href="{{ url_for('admin.project_new') }}">New Project</a>
+</div>
+<table class="table">
+  <thead><tr><th>Title</th><th>Slug</th><th>Tags</th><th></th></tr></thead>
+  <tbody>
+    {% for p in projects %}
+      <tr>
+        <td>{{ p.title }}</td>
+        <td>{{ p.slug }}</td>
+        <td>{% for t in p.tags %}<span class="tag">{{ t.name }}</span>{% endfor %}</td>
+        <td class="nowrap">
+          <a class="btn" href="{{ url_for('public.project_detail', slug=p.slug) }}">View</a>
+          <a class="btn" href="{{ url_for('admin.project_edit', pid=p.id) }}">Edit</a>
+          <form method="post" action="{{ url_for('admin.project_delete', pid=p.id) }}" style="display:inline" onsubmit="return confirm('Delete?')">
+            <button class="btn danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
